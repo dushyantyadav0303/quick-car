@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cu1irjgd6ktg" path="res://Assest/car/Left-Profile Loc Portrait.png" id="4_xwcet"]
 [ext_resource type="AudioStream" uid="uid://dpokarvgixeam" path="res://sound/8bit-engine.ogg" id="5_p1ry8"]
 [ext_resource type="AudioStream" uid="uid://dpgjreycfvlrt" path="res://sound/start-up-sound.mp3" id="6_xlg7c"]
+[ext_resource type="AudioStream" uid="uid://cklmhvwly45l2" path="res://sound/victory.mp3" id="8_17rxn"]
 [ext_resource type="AudioStream" uid="uid://dlhlxij0shuts" path="res://sound/bone-crack.mp3" id="8_ll5lq"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xwcet"]
@@ -112,6 +113,7 @@ parameters/looping = true
 stream = ExtResource("6_xlg7c")
 
 [node name="yepee" type="AudioStreamPlayer" parent="." unique_id=601594386]
+stream = ExtResource("8_17rxn")
 
 [node name="dead" type="AudioStreamPlayer" parent="." unique_id=353569823]
 stream = ExtResource("8_ll5lq")

@@ -31,7 +31,7 @@ func play():
 func won():
 	stop()
 	get_tree().call_group("fireworks", "play")
-	
+	$yepee.play()
 	
 	
 func _ready():

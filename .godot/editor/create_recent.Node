@@ -1,3 +1,7 @@
+Node2D
+CollisionPolygon2D
+SS2D_Shape
+StaticBody2D
 AudioStreamPlayer
 CollisionShape2D
 Label
@@ -9,6 +13,3 @@ TextureButton
 TextEdit
 Button
 Panel
-CanvasLayer
-AnimationPlayer
-TextureRect

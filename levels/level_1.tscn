@@ -22,6 +22,12 @@
 [ext_resource type="Texture2D" uid="uid://bsskwr0ed1lu5" path="res://Assest/flag/Finish Line Banner .png" id="18_jkxa6"]
 [ext_resource type="Texture2D" uid="uid://bl7vojib0rso7" path="res://Assest/flag/Finish Line Banner half.png" id="19_w75he"]
 
+[sub_resource type="Resource" id="Resource_toluw"]
+script = ExtResource("3_08mmt")
+position = Vector2(5349.3926, 115.306885)
+point_in = Vector2(-45.436237, 53.505157)
+point_out = Vector2(45.43625, -53.50522)
+
 [sub_resource type="Resource" id="Resource_nmsli"]
 script = ExtResource("3_08mmt")
 position = Vector2(4499.3687, 1679.2905)
@@ -123,12 +129,6 @@ point_out = Vector2(45.43625, -53.50522)
 [sub_resource type="Resource" id="Resource_gtrna"]
 script = ExtResource("3_08mmt")
 position = Vector2(5333.908, 1114.024)
-
-[sub_resource type="Resource" id="Resource_toluw"]
-script = ExtResource("3_08mmt")
-position = Vector2(5349.3926, 115.306885)
-point_in = Vector2(-45.436237, 53.505157)
-point_out = Vector2(45.43625, -53.50522)
 
 [sub_resource type="Resource" id="Resource_xapae"]
 script = ExtResource("3_08mmt")
