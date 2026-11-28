@@ -1,3 +1,6 @@
+Sprite2D
+ParallaxLayer
+ParallaxBackground
 Node2D
 CollisionPolygon2D
 SS2D_Shape
@@ -7,9 +10,5 @@ CollisionShape2D
 Label
 Node
 AnimatedSprite2D
-Sprite2D
 Area2D
 TextureButton
-TextEdit
-Button
-Panel
