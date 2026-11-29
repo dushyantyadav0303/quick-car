@@ -2,3 +2,4 @@ res://scene/wheel.tscn
 res://scene/level_2.tscn
 res://scene/game.tscn
 res://scene/character.gd
+res://script/ui.gd
