@@ -15,15 +15,15 @@
 [ext_resource type="Script" uid="uid://d218yx0d1ilsn" path="res://addons/rmsmartshape/normal_range.gd" id="9_qyxx2"]
 [ext_resource type="PackedScene" uid="uid://bfe1g3jvftr3o" path="res://scene/coin.tscn" id="14_irr0h"]
 [ext_resource type="PackedScene" uid="uid://blbow8ri8imtl" path="res://scene/fuel.tscn" id="15_empab"]
-[ext_resource type="Texture2D" uid="uid://u86jwk1baoyw" path="res://Assest/sky-bg-night.png" id="16_2g5w6"]
 [ext_resource type="Texture2D" uid="uid://b0i5f1nr8wjcp" path="res://Assest/moon-bg_HD.png" id="16_wm7jf"]
+[ext_resource type="PackedScene" uid="uid://cmdmn7bpfrqxr" path="res://scene/ui.tscn" id="18_5xwtq"]
 
 [sub_resource type="Resource" id="Resource_irr0h"]
 script = ExtResource("2_g1oo2")
 position = Vector2(-39891.72, -2739.041)
 point_in = Vector2(-323.48438, -158.06714)
 point_out = Vector2(599.27734, 323.54272)
-texture_idx = 14
+texture_idx = 38
 
 [sub_resource type="Resource" id="Resource_empab"]
 script = ExtResource("2_g1oo2")
@@ -43,7 +43,7 @@ script = ExtResource("2_g1oo2")
 position = Vector2(-39891.72, -2739.041)
 point_in = Vector2(-323.48438, -158.06714)
 point_out = Vector2(599.27734, 323.54272)
-texture_idx = 14
+texture_idx = 38
 
 [sub_resource type="Resource" id="Resource_4knub"]
 script = ExtResource("2_g1oo2")
@@ -137,7 +137,7 @@ Vector2i(0, 4): 15
 }
 _next_key = 17
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_uj4fy"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_5xwtq"]
 _surfaces = [{
 "aabb": AABB(-39979.152, -2739.041, 0, 63172.71, 9795.555, 1e-05),
 "attribute_data": PackedByteArray("/////w9lm8LSGaPAD2WbwtIZo8D/////ovmawlouk8Ci+ZrCWi6TwP////9bK5rCUOBAwFsrmsJQ4EDA//////bJjsJv8rJA9smOwm/yskD/////Oq6MwgpEXUA6rozCCkRdQP////+qKYzCjPtFQKopjMKM+0VA/////5Gfi8IfNjZAkZ+Lwh82NkD/////rwyLwo2IL0CvDIvCjYgvQP/////FbYrCoIczQMVtisKghzNA/////6cbicKd835ApxuJwp3zfkD/////5pF6wuJLRUDmkXrC4ktFQP////+mp2vCz+t0Pqana8LP63Q+/////0sRaMIXbTy+SxFowhdtPL7/////1JhkwtVnw77UmGTC1WfDvv/////0RWHCUNaYvvRFYcJQ1pi+/////2AgXsKAFvc9YCBewoAW9z3/////BnNbwtdVTj8Gc1vC11VOP/////9vbFnC/CzQP29sWcL8LNA//////6/pV8JT4SJAr+lXwlPhIkD/////2cdWwnybYUDZx1bCfJthQP////9cT1PC9GXqQFxPU8L0ZepA/////yVGQsLq4glBJUZCwuriCUH/////cBM1whBO1kBwEzXCEE7WQP////9ytC/C27/FQHK0L8Lbv8VA/////6KeJcLWxo1Aop4lwtbGjUD/////koUfwq3lDUCShR/CreUNQP////86HB7ChejkPzocHsKF6OQ//////1liHMLuXbg/WWIcwu5duD//////3ykawncnmD/fKRrCdyeYP//////ARBfCA0GGP8BEF8IDQYY//////+2EE8J2poQ/7YQTwnamhD//////WLwOwrNTlT9YvA7Cs1OVP/////+yWAHCFHX1P7JYAcIUdfU///////hKu8GLAQNB+Eq7wYsBA0H/////aLe3wUf9/kBot7fBR/3+QP////+FC7XBEEb7QIULtcEQRvtA/////ycds8H9NvpAJx2zwf02+kD/////J8KxwZsp+0AnwrHBmyn7QP////9a0LDBeXf9QFrQsMF5d/1A/////5odsMERPQBBmh2wwRE9AEH/////VeCnwbD1/EBV4KfBsPX8QP////88c5LBzGG2QDxzksHMYbZA/////zyJisGwgZ5APImKwbCBnkD/////mNqCwSesj0CY2oLBJ6yPQP////9vs3bBMKmIQG+zdsEwqYhA/////wHyZ8HOQIhAAfJnwc5AiED/////sVVZwQI7jUCxVVnBAjuNQP////9Ow0rBzl+WQE7DSsHOX5ZA/////4JPLcExSbBAgk8twTFJsED/////cDUPwH3XykBwNQ/AfdfKQP////99xM6/LlLAQH3Ezr8uUsBA/////yPTgL8+N71AI9OAvz43vUD/////XAHSvmJcwEBcAdK+YlzAQP////8fUzI+UpfIQB9TMj5Sl8hA/////xRHPz/BvdRAFEc/P8G91ED/////mqGnP2Ol40Caoac/Y6XjQP/////UQsBA/b4SQdRCwED9vhJB/////84T0EDG7QdBzhPQQMbtB0H/////TRn+QNXw4EBNGf5A1fDgQP////9/yghBYp3RQH/KCEFindFA/////xizEUG79MZAGLMRQbv0xkD/////RAgaQQdmwEBECBpBB2bAQP/////XCyJBbGC9QNcLIkFsYL1A/////6L/KUEMU71Aov8pQQxTvUD/////eiUyQRKtv0B6JTJBEq2/QP////+KnIxB3CDlQIqcjEHcIOVA/////2KYlEFmOtdAYpiUQWY610D/////YLacQSipz0BgtpxBKKnPQP////8T8KRBUobNQBPwpEFShs1A/////wg/rUER689ACD+tQRHrz0D/////UCIHQmvhAkFQIgdCa+ECQf/////5dTNCMHyWP/l1M0IwfJY//////x4zNUIchFxBHjM1QhyEXEH/////ClWbwibDVEEKVZvCJsNUQf////8nK5zC6mKUwCcrnMLqYpTA/////5oHnMLhHabAmgecwuEdpsD/////HDyXwjBVvkAcPJfCMFW+QP////8N+YDCCX+NQA35gMIJf41A/////75/r8GSxQFBvn+vwZLFAUH/////61FfwHsQ20DrUV/AexDbQP////9zdgNCV6sJQXN2A0JXqwlB//////EKkMKWFddA8QqQwpYV10D/////NIO/wV0TBkE0g7/BXRMGQf////9Or+9BIvgMQU6v70Ei+AxB/////yRd/0EpUA1BJF3/QSlQDUH/////AcGCwlsSnEABwYLCWxKcQP////8aKCjCRf2gQBooKMJF/aBA/////xaOqsHXrgFBFo6qwdeuAUH/////D6uVwB1E40APq5XAHUTjQP////9LU7BAVx0ZQUtTsEBXHRlB/////9KJdUGVlOBA0ol1QZWU4ED/////zJv3QUpDDkHMm/dBSkMOQf////+Sw5DCheHmQJLDkMKF4eZA/////1p1K8Lwz7NAWnUrwvDPs0D/////oMyuwQcCA0GgzK7BBwIDQf/////zfazB4UkDQfN9rMHhSQNB/////2rXucBjquRAate5wGOq5ED/////3tVZQfrN1UDe1VlB+s3VQP////+dkJHC1Rv0QJ2QkcLVG/RA/////xd5hMKVuaNAF3mEwpW5o0D/////E9qtwTSfA0ET2q3BNJ8DQf////8BvQ7BAj3MQAG9DsECPcxA/////zLzGUCMhwJBMvMZQIyHAkH/////RKqHwscxl0BEqofCxzGXQP////92HYbCN7CiQHYdhsI3sKJA/////25k3MBMe+BAbmTcwEx74ED/////lD+gQPqdG0GUP6BA+p0bQf////9QdZLCIPr9QFB1ksIg+v1A/////1oGUsJl+QBBWgZSwmX5AEH/////rU7hwWEnx0CtTuHBYSfHQP////9T5l1ADsERQVPmXUAOwRFB/////8NMUMLwMwpBw0xQwvAzCkH/////Rh9HwhW6EEFGH0fCFboQQf////8SApBACtYaQRICkEAK1hpB/////xZX18G9NOlAFlfXwb006UD/////7HSTwgHZAUHsdJPCAdkBQf////8k/ErC5qoSQST8SsLmqhJB/////1X5w8GClAZBVfnDwYKUBkH/////Ryp/QLBaF0FHKn9AsFoXQf////+ukpTCjDwCQa6SlMKMPAJB/////1ZxzcFhBgFBVnHNwWEGAUH/////qv9NwvpLEEGq/03C+ksQQf/////gocjBYs0EQeChyMFizQRB/////9TRlcL6hP9A1NGVwvqE/0D/////Fi2Wwl5r+kAWLZbCXmv6QP////+zh5bCFhftQLOHlsIWF+1A/////7jTm8KoMKvAuNObwqgwq8A="),
@@ -153,7 +153,7 @@ _surfaces = [{
 [sub_resource type="Resource" id="Resource_h1mxe"]
 script = ExtResource("3_ngmhx")
 texture = ExtResource("5_lh1ov")
-mesh = SubResource("ArrayMesh_uj4fy")
+mesh = SubResource("ArrayMesh_5xwtq")
 z_index = -10
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_im542"]
@@ -192,7 +192,7 @@ script = ExtResource("3_ngmhx")
 texture = ExtResource("6_qyxx2")
 mesh = SubResource("ArrayMesh_4knub")
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_wtdkd"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_xbcvw"]
 _surfaces = [{
 "aabb": AABB(-40011.11, -2770.9646, 0, 277.32422, 9547.493, 1e-05),
 "attribute_data": PackedByteArray("/////wAAAAAAAAAAAAAAAAAAAAD/////AAAAAAAAgD8AAAAAAACAP/////8JNwpBAACAPwk3CkEAAIA//////wk3CkEAAAAACTcKQQAAAAD/////QogOQQAAgD9CiA5BAACAP/////9CiA5BAAAAAEKIDkEAAAAA/////wAAEEEAAIA/AAAQQQAAgD//////AAAQQQAAAAAAABBBAAAAAA=="),
@@ -208,9 +208,9 @@ _surfaces = [{
 [sub_resource type="Resource" id="Resource_aav14"]
 script = ExtResource("3_ngmhx")
 texture = ExtResource("6_qyxx2")
-mesh = SubResource("ArrayMesh_wtdkd")
+mesh = SubResource("ArrayMesh_xbcvw")
 
-[sub_resource type="Resource" id="Resource_uj4fy"]
+[sub_resource type="Resource" id="Resource_ko8js"]
 script = ExtResource("4_g1oo2")
 meshes = Array[ExtResource("3_ngmhx")]([SubResource("Resource_h1mxe"), SubResource("Resource_xgnfs"), SubResource("Resource_36lra"), SubResource("Resource_aav14")])
 
@@ -236,25 +236,22 @@ fill_textures = Array[Texture2D]([ExtResource("5_lh1ov")])
 metadata/_custom_type_script = "uid://nc5bfedvnpgm"
 
 [node name="level 2" type="Node2D" unique_id=2014038432]
+position = Vector2(38245, -3177)
 script = ExtResource("1_uj4fy")
 
-[node name="ground" type="StaticBody2D" parent="." unique_id=6392436]
+[node name="ground" type="StaticBody2D" parent="." unique_id=6392436 groups=["ground"]]
 
 [node name="SS2D_Shape" type="Node2D" parent="ground" unique_id=225709078]
 position = Vector2(-64, 414)
 script = ExtResource("1_iviw1")
 _points = SubResource("Resource_qyxx2")
-_mesh_cache = SubResource("Resource_uj4fy")
+_mesh_cache = SubResource("Resource_ko8js")
 shape_material = SubResource("Resource_ds6wj")
 collision_polygon_node_path = NodePath("../CollisionPolygon2D")
 metadata/_custom_type_script = "uid://dhdc4b8yddyej"
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="ground" unique_id=590283101]
-visible = false
 polygon = PackedVector2Array(-39955.72, -2325.041, -39845.06, -2195.6138, -39737.633, -1940.897, -39531.355, -1129.0098, -38780.11, 3459.3242, -38599.7, 4207.443, -38509.086, 4420.7104, -38417.83, 4502.311, -38098.68, 4581.5684, -37812.92, 4569.1255, -37557.313, 4477.633, -37328.613, 4319.7393, -37123.57, 4108.0947, -36938.94, 3855.349, -36617.96, 3277.152, -36078.227, 2184.1262, -35945.664, 1997.8608, -35807.566, 1871.6913, -35660.684, 1818.2672, -35501.77, 1850.2383, -35163.652, 2453.6128, -34794.266, 2833.111, -34397.46, 3017.0134, -33977.09, 3033.5989, -33537.004, 2911.1472, -33081.05, 2677.9397, -32136.95, 1992.3713, -30227.824, 536.4606, -29768.646, 319.78693, -29324.414, 218.5944, -28898.977, 261.16284, -28496.188, 475.77197, -28153.512, 826.67065, -27894.217, 1246.7029, -27700.842, 1717.0414, -27555.924, 2218.859, -27111.68, 4164.372, -26947.176, 4541.1743, -26726.38, 4836.492, -26431.832, 5031.497, -26046.07, 5107.3623, -25551.637, 5045.2603, -24931.072, 4826.3643, -23241.719, 3842.879, -22554.223, 3577.991, -22010.676, 3290.996, -21588.05, 2989.8293, -21263.316, 2682.4272, -20482.785, 1549.1774, -20302.113, 1329.633, -20081.174, 1151.4677, -19796.936, 1022.61664, -19426.375, 951.0158, -18946.463, 944.60095, -18334.172, 1011.3078, -16620.348, 1395.8293, -14483.669, 3600.4612, -13845.771, 4145.296, -13212.334, 4542.7974, -12904.469, 4663.673, -12606.333, 4720.5635, -12320.801, 4704.4204, -12050.742, 4606.193, -11821.852, 4493.83, -11650.88, 4434.379, -11527.288, 4417.4365, -11440.538, 4432.6006, -11380.088, 4469.467, -11335.4, 4517.6333, -11295.936, 4566.6963, -11251.156, 4606.2534, -11190.519, 4625.9004, -11103.487, 4615.235, -10979.521, 4563.855, -10808.083, 4461.3555, -9436.809, 3332.1123, -8930.309, 2950.1055, -8438.648, 2712.7595, -7958.429, 2600.5742, -7486.2505, 2594.0503, -7018.7114, 2673.688, -6552.413, 2819.9878, -5609.9385, 3234.5745, -4631.6255, 3681.813, -3590.2769, 4005.706, -3037.4634, 4072.6492, -2458.6912, 4050.257, -1850.5599, 3919.03, -1209.6699, 3659.468, -891.0701, 3491.1362, -579.299, 3441.4526, -274.0053, 3491.774, 25.162346, 3623.4575, 318.5553, 3817.8596, 606.525, 4056.3367, 1167.5999, 4590.9434, 1711.1976, 5078.132, 1977.3212, 5257.336, 2240.1294, 5368.755, 2499.9736, 5393.747, 2757.2058, 5313.6675, 3012.1768, 5109.8735, 3265.2378, 4763.7217, 4001.5813, 4013.052, 4313.312, 3767.8364, 4598.3867, 3597.2957, 4865.033, 3492.3767, 5121.48, 3444.0264, 5375.954, 3443.1904, 5636.6846, 3480.817, 6906.7334, 3834.8735, 7793.2275, 4007.2864, 8935.135, 4080.0537, 9446.096, 3857.65, 9965.594, 3736.5723, 10492.019, 3702.395, 11023.758, 3740.6917, 15275.826, 4925.0166, 15782.949, 4966.411, 16279.285, 4936.02, 16763.225, 4819.4175, 17233.156, 4602.1772, 22906.986, 1015.9404, 23129.559, 7470.5137, -39829.04, 7222.3936, -40043.152, -1960.1821, -40007.6, -2243.8674)
-
-[node name="player" parent="." unique_id=1544543778 instance=ExtResource("7_ds6wj")]
-position = Vector2(-38147, 3541)
 
 [node name="coin" type="Node2D" parent="." unique_id=247443151]
 
@@ -592,24 +589,34 @@ scale = Vector2(4.577674, 4.5491924)
 position = Vector2(16893, 4519)
 scale = Vector2(4.577674, 4.5491924)
 
-[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=1476335975]
+[node name="UI" parent="." unique_id=302428714 instance=ExtResource("18_5xwtq")]
 
-[node name="ParallaxLayer2" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1978373413]
-motion_scale = Vector2(0.2, 0.2)
-motion_mirroring = Vector2(3000, 0)
+[node name="player" parent="." unique_id=1544543778 instance=ExtResource("7_ds6wj")]
+position = Vector2(-38154, 3812)
 
-[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer2" unique_id=1703102411]
-position = Vector2(-40548, -3472.0002)
-scale = Vector2(94.92187, 84.28125)
+[node name="Camera2D" type="Camera2D" parent="player" unique_id=1652024831]
+position = Vector2(110, 36)
+offset = Vector2(0.7, 0)
+zoom = Vector2(0.6, 0.6)
+limit_right = 41709
+drag_horizontal_offset = 0.48
+drag_left_margin = 1.0
+drag_top_margin = 1.0
+drag_right_margin = 1.0
+drag_bottom_margin = 1.0
+editor_draw_drag_margin = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=800632621]
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="CanvasLayer" unique_id=1958496794]
+
+[node name="Parallax2D" type="Parallax2D" parent="CanvasLayer/ParallaxBackground" unique_id=1384974377]
+scale = Vector2(63.48, 82.44)
+scroll_scale = Vector2(0.1, 0.1)
+repeat_size = Vector2(100, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/ParallaxBackground/Parallax2D" unique_id=1771819274]
+position = Vector2(-43.26387, -63.088306)
+scale = Vector2(1.6846819, 1)
 texture = ExtResource("16_wm7jf")
-centered = false
-
-[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=53777986]
-motion_scale = Vector2(0.2, 0.2)
-motion_mirroring = Vector2(3000, 0)
-
-[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer" unique_id=384140028]
-position = Vector2(-38920.004, -1096)
-scale = Vector2(6.6953206, 10.359374)
-texture = ExtResource("16_2g5w6")
 centered = false

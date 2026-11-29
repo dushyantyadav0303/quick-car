@@ -1,6 +1,9 @@
 Sprite2D
-ParallaxLayer
+Parallax2D
 ParallaxBackground
+CanvasLayer
+Camera2D
+ParallaxLayer
 Node2D
 CollisionPolygon2D
 SS2D_Shape
@@ -9,6 +12,3 @@ AudioStreamPlayer
 CollisionShape2D
 Label
 Node
-AnimatedSprite2D
-Area2D
-TextureButton
