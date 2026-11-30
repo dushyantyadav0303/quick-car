@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://b0i5f1nr8wjcp" path="res://Assest/moon-bg_HD.png" id="16_wm7jf"]
 [ext_resource type="PackedScene" uid="uid://cmdmn7bpfrqxr" path="res://scene/ui.tscn" id="18_5xwtq"]
 [ext_resource type="Texture2D" uid="uid://4qw5tyy7fljh" path="res://Assest/moon.png" id="18_h1mxe"]
+[ext_resource type="AudioStream" uid="uid://b5eh4uup1ltr8" path="res://sound/portal sound.mp3" id="20_im542"]
 
 [sub_resource type="Resource" id="Resource_irr0h"]
 script = ExtResource("2_g1oo2")
@@ -702,10 +703,31 @@ texture = ExtResource("18_h1mxe")
 position = Vector2(27688, 4906)
 
 [node name="portal 1" parent="portal" unique_id=1195267592 instance=ExtResource("14_h1mxe")]
-position = Vector2(-26, -65)
+position = Vector2(7002, -69)
 scale = Vector2(8.8, 14.2)
 
+[node name="AnimatedSprite2D" parent="portal/portal 1" index="0" unique_id=495063469]
+z_index = -40
+position = Vector2(0.34090525, 4.577465)
+
 [node name="destination point" parent="portal/portal 1" index="2" unique_id=17446037]
-position = Vector2(1067.3865, -87.88733)
+position = Vector2(-4073.5225, 145.56339)
+scale = Vector2(1e-05, 1e-05)
+
+[node name="portal 2" parent="portal" unique_id=1878388621 instance=ExtResource("14_h1mxe")]
+position = Vector2(8902, -1524)
+scale = Vector2(8.8, 14.2)
+
+[node name="AnimatedSprite2D" parent="portal/portal 2" index="0" unique_id=495063469]
+z_index = -40
+position = Vector2(0.34090525, 4.577465)
+
+[node name="destination point" parent="portal/portal 2" index="2" unique_id=17446037]
+position = Vector2(-4626.2495, 322.67606)
+scale = Vector2(1e-05, 1e-05)
+
+[node name="portal effect" type="AudioStreamPlayer" parent="." unique_id=149163743]
+stream = ExtResource("20_im542")
 
 [editable path="portal/portal 1"]
+[editable path="portal/portal 2"]
