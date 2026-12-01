@@ -1,7 +1,2 @@
-res://scene/level_2.tscn
-res://scene/portal.tscn
-res://script/portal.gd
-res://scene/game.tscn
-res://scene/fireworks.tscn
-res://scene/launch_comet_trail.tres
-res://levels/level_1.tscn
+res://scene/ui.tscn
+res://scene/pause_menu.tscn

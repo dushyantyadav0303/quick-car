@@ -285,7 +285,7 @@ script = ExtResource("3_ngmhx")
 texture = ExtResource("6_qyxx2")
 mesh = SubResource("ArrayMesh_61kt7")
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_xbcvw"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_r4sfe"]
 _surfaces = [{
 "aabb": AABB(-40011.11, -2771.0022, 0, 277.32422, 9547.481, 1e-05),
 "attribute_data": PackedByteArray("/////wAAAAAAAAAAAAAAAAAAAAD/////AAAAAAAAgD8AAAAAAACAP//////ANgpBAACAP8A2CkEAAIA//////8A2CkEAAAAAwDYKQQAAAAD/////9ocOQQAAgD/2hw5BAACAP//////2hw5BAAAAAPaHDkEAAAAA/////wAAEEEAAIA/AAAQQQAAgD//////AAAQQQAAAAAAABBBAAAAAA=="),
@@ -298,14 +298,14 @@ _surfaces = [{
 "vertex_data": PackedByteArray("yXUbx9bD00UAAAAAyTUbx5rC00UAAAAAMgscx/pIFMUAAAAAHEscx9p8FMUAAAAAgekbx+xvJcUAAAAAsyUcx9bLJsUAAAAAJNIbx0cxKcUAAAAATNUbxwkwLcUAAAAA/3//fxR9in7/f/9/FH2Kfv9//38Ghvx8/3//fxCG9nz/f/9/SJlac/9//3/9nQBx/3//f96yj2b/f/9/VrjTYw==")
 }]
 
-[sub_resource type="Resource" id="Resource_r4sfe"]
+[sub_resource type="Resource" id="Resource_6oimd"]
 script = ExtResource("3_ngmhx")
 texture = ExtResource("6_qyxx2")
-mesh = SubResource("ArrayMesh_xbcvw")
+mesh = SubResource("ArrayMesh_r4sfe")
 
-[sub_resource type="Resource" id="Resource_crv4t"]
+[sub_resource type="Resource" id="Resource_kd1e8"]
 script = ExtResource("4_g1oo2")
-meshes = Array[ExtResource("3_ngmhx")]([SubResource("Resource_aav14"), SubResource("Resource_dhtra"), SubResource("Resource_ascbv"), SubResource("Resource_r4sfe")])
+meshes = Array[ExtResource("3_ngmhx")]([SubResource("Resource_aav14"), SubResource("Resource_dhtra"), SubResource("Resource_ascbv"), SubResource("Resource_6oimd")])
 
 [sub_resource type="Resource" id="Resource_sbd2u"]
 script = ExtResource("8_lh1ov")
@@ -340,7 +340,7 @@ position = Vector2(38245, -3177)
 position = Vector2(-64, 414)
 script = ExtResource("1_iviw1")
 _points = SubResource("Resource_qyxx2")
-_mesh_cache = SubResource("Resource_crv4t")
+_mesh_cache = SubResource("Resource_kd1e8")
 shape_material = SubResource("Resource_ds6wj")
 collision_polygon_node_path = NodePath("../CollisionPolygon2D")
 metadata/_custom_type_script = "uid://dhdc4b8yddyej"

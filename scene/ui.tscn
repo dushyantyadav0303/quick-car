@@ -8,7 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://cbadgw0nf0l7q" path="res://Assest/fuel/Fuel gauge indicator center.PNG" id="6_0oc5v"]
 [ext_resource type="Texture2D" uid="uid://c24h56mlp7ba4" path="res://Assest/fuel/fuel gauge structure no indicator.PNG" id="8_vqisl"]
 [ext_resource type="Texture2D" uid="uid://cjkjanmtq84dg" path="res://Assest/Screenshot 2026-11-24 184149.png" id="8_xcrjw"]
-[ext_resource type="Texture2D" uid="uid://c4m2qom1bjwfb" path="res://Assest/pause.png" id="9_xcrjw"]
 [ext_resource type="FontFile" uid="uid://crpc0handfyou" path="res://font/Caveat-Bold.ttf" id="10_n2xhd"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ijgdr"]
@@ -38,28 +37,6 @@ tracks/0/keys = {
 [sub_resource type="Animation" id="Animation_n2xhd"]
 resource_name = "click"
 length = 0.9
-tracks/0/type = "bezier"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("pause:scale:x")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"handle_modes": PackedInt32Array(0, 0),
-"points": PackedFloat32Array(0.28620666, -0.25, 0, 0.25, 0, 0.2, -0.12777779, 0.047701113, 0, 0),
-"times": PackedFloat32Array(0.01, 0.8)
-}
-tracks/1/type = "bezier"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("pause:scale:y")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"handle_modes": PackedInt32Array(0, 0),
-"points": PackedFloat32Array(0.2861958, -0.25, 0, 0.25, 0, 0.2, -0.12777779, 0.047699306, 0, 0),
-"times": PackedFloat32Array(0.001, 0.8)
-}
 
 [sub_resource type="Animation" id="Animation_xcrjw"]
 resource_name = "low fuel "
@@ -157,14 +134,6 @@ position = Vector2(635.00006, 894)
 scale = Vector2(0.556604, 0.5094345)
 texture = ExtResource("8_xcrjw")
 
-[node name="pause" type="TextureButton" parent="." unique_id=1768145403]
-offset_left = 1781.0001
-offset_top = 45.0
-offset_right = 8201797.0
-offset_bottom = 7100046.0
-scale = Vector2(1e-05, 1e-05)
-texture_normal = ExtResource("9_xcrjw")
-
 [node name="air-time" type="Label" parent="." unique_id=1402055430]
 offset_left = 734.0
 offset_top = 133.0
@@ -194,5 +163,3 @@ theme_override_fonts/font = ExtResource("10_n2xhd")
 theme_override_font_sizes/font_size = 86
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[connection signal="pressed" from="pause" to="." method="_on_pause_pressed"]

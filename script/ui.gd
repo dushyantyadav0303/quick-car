@@ -75,7 +75,3 @@ func flip_reward(text: String):
 	$flip.hide()
 	
 	
-	
-func _on_pause_pressed() -> void:
-	print("pause")
-	pass # Replace with function body.

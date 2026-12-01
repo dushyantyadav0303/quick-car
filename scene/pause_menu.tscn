@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://68bikxt7asac"]
+
+[sub_resource type="GDScript" id="GDScript_c76tu"]
+script/source = "extends Control
+
+func _ready():
+	$AnimationPlayer.play(\"RESET\")
+
+func resume():
+	get_tree().paused = false
+	$AnimationPlayer.play_backwards(\"menu\")
+
+func pause():
+	get_tree().paused = true
+	$AnimationPlayer.play(\"menu\")
+
+func testEsc():
+	if Input.is_action_just_pressed(\"esc\") and get_tree().paused == false:
+		pause()
+	elif Input.is_action_just_pressed(\"esc\") and get_tree().paused == true:
+		resume()
+
+
+func _on_resume_button_pressed():
+	resume()
+
+func _on_restart_button_pressed():
+	resume()
+	get_tree().reload_current_scene()
+
+func _process(_delta):
+	testEsc()
+"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c76tu"]
+bg_color = Color(0.08690903, 0.6631847, 0.81529313, 1)
+
+[sub_resource type="Animation" id="Animation_c76tu"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PanelContainer:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_grdc7"]
+resource_name = "menu"
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PanelContainer:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.13333333, 0.16666667, 0, 0, 1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0.01, 1)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_me6vf"]
+_data = {
+&"RESET": SubResource("Animation_c76tu"),
+&"menu": SubResource("Animation_grdc7")
+}
+
+[node name="pause menu" type="Control" unique_id=2016381767]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = SubResource("GDScript_c76tu")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1154470028]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+offset_right = 79.538216
+offset_bottom = 55.007027
+scale = Vector2(13.10062, 12.889262)
+theme_override_styles/panel = SubResource("StyleBoxFlat_c76tu")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1250709263]
+layout_mode = 2
+alignment = 1
+
+[node name="Resume Button" type="Button" parent="PanelContainer/VBoxContainer" unique_id=824793359]
+layout_mode = 2
+theme_override_font_sizes/font_size = 4
+text = "Resume"
+
+[node name="Restart Button" type="Button" parent="PanelContainer/VBoxContainer" unique_id=265168912]
+layout_mode = 2
+theme_override_font_sizes/font_size = 4
+text = "Restart"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=96058905]
+libraries/ = SubResource("AnimationLibrary_me6vf")
+
+[connection signal="pressed" from="PanelContainer/VBoxContainer/Resume Button" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/Restart Button" to="." method="_on_restart_button_pressed"]
