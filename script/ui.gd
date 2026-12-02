@@ -8,7 +8,8 @@ func _ready() -> void:
 	add_to_group("ui")
 	#$fuelgauge.stop() 
 	_update_fuel_gauge()
-
+	pause_menu_hide()
+	get_tree().paused = false
 
 
 
@@ -75,3 +76,38 @@ func flip_reward(text: String):
 	$flip.hide()
 	
 	
+
+
+func _on_pause_button_pressed():
+	$pause/menu.show()
+	$pause/exit.show()
+	$pause/Restart.show()
+	$pause/Screenshot20261124184149.show()
+	$pause/cross.show()
+	get_tree().paused = true
+	#
+		#$pause/menu
+	#$pause/exit
+	#$pause/Restart
+	#$pause/Screenshot20261124184149
+	
+func pause_menu_hide():
+	$pause/menu.hide()
+	$pause/exit.hide()
+	$pause/Restart.hide()
+	$pause/Screenshot20261124184149.hide()
+	$pause/cross.hide()
+	
+
+func _on_cross_pressed() -> void:
+	pause_menu_hide()
+	get_tree().paused = false
+	
+
+
+func _on_restart_pressed() -> void:
+	get_tree().reload_current_scene()
+
+
+func _on_exit_pressed() -> void:
+	pass # Replace with function body.

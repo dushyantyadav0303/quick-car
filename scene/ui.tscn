@@ -8,7 +8,15 @@
 [ext_resource type="Texture2D" uid="uid://cbadgw0nf0l7q" path="res://Assest/fuel/Fuel gauge indicator center.PNG" id="6_0oc5v"]
 [ext_resource type="Texture2D" uid="uid://c24h56mlp7ba4" path="res://Assest/fuel/fuel gauge structure no indicator.PNG" id="8_vqisl"]
 [ext_resource type="Texture2D" uid="uid://cjkjanmtq84dg" path="res://Assest/Screenshot 2026-11-24 184149.png" id="8_xcrjw"]
+[ext_resource type="Texture2D" uid="uid://c4m2qom1bjwfb" path="res://Assest/pause.png" id="10_d87ij"]
 [ext_resource type="FontFile" uid="uid://crpc0handfyou" path="res://font/Caveat-Bold.ttf" id="10_n2xhd"]
+[ext_resource type="Texture2D" uid="uid://4aik2lh0w3gg" path="res://Assest/pause_menu_assets/pause_panel.png" id="11_d87ij"]
+[ext_resource type="Texture2D" uid="uid://rn177y3wny1h" path="res://Assest/pause_menu_assets/exit_normal.png" id="12_j2m3p"]
+[ext_resource type="Texture2D" uid="uid://dnkaeq28rvv4c" path="res://Assest/pause_menu_assets/exit_hover.png" id="13_4auga"]
+[ext_resource type="Texture2D" uid="uid://bonen5r7dw6iy" path="res://Assest/pause_menu_assets/restart_normal.png" id="14_vgdfm"]
+[ext_resource type="Texture2D" uid="uid://6y3ybtpbd0rc" path="res://Assest/pause_menu_assets/restart_hover.png" id="15_nqtmw"]
+[ext_resource type="Texture2D" uid="uid://b8i1e5lropnvj" path="res://Assest/pause_menu_assets/cross_normal.png" id="16_tjyu7"]
+[ext_resource type="Texture2D" uid="uid://6o0p0odjleqh" path="res://Assest/pause_menu_assets/cross_hover.png" id="17_8nsmv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ijgdr"]
 atlas = ExtResource("1_onfsl")
@@ -60,6 +68,8 @@ _data = {
 &"click": SubResource("Animation_n2xhd"),
 &"low fuel ": SubResource("Animation_xcrjw")
 }
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g13lv"]
 
 [node name="UI" type="CanvasLayer" unique_id=302428714]
 script = ExtResource("1_s2f8l")
@@ -163,3 +173,75 @@ theme_override_fonts/font = ExtResource("10_n2xhd")
 theme_override_font_sizes/font_size = 86
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="pause" type="TextureRect" parent="." unique_id=1265208465]
+process_mode = 3
+offset_left = 1772.0
+offset_top = 20.0
+offset_right = 2284.0
+offset_bottom = 532.0
+scale = Vector2(0.24000853, 0.24000046)
+texture = ExtResource("10_d87ij")
+
+[node name="Pause Button" type="Button" parent="pause" unique_id=1313789970]
+layout_mode = 0
+offset_left = 95.82987
+offset_top = 70.833206
+offset_right = 391.6531
+offset_bottom = 358.3327
+scale = Vector2(1.1666404, 1.3333378)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_g13lv")
+
+[node name="menu" type="TextureRect" parent="pause" unique_id=1560763028]
+z_index = 100
+layout_mode = 0
+offset_left = -5591.468
+offset_top = 804.16534
+offset_right = -1174.958
+offset_bottom = 3529.16
+texture = ExtResource("11_d87ij")
+
+[node name="exit" type="TextureButton" parent="pause" unique_id=533148811]
+z_index = 101
+layout_mode = 0
+offset_left = -4733.1655
+offset_top = 2420.8289
+offset_right = -4186.1655
+offset_bottom = 2582.8289
+scale = Vector2(5, 4.358)
+texture_normal = ExtResource("12_j2m3p")
+texture_hover = ExtResource("13_4auga")
+
+[node name="Restart" type="TextureButton" parent="pause" unique_id=1976000149]
+z_index = 101
+layout_mode = 0
+offset_left = -4733.1646
+offset_top = 1558.3302
+offset_right = -4179.1646
+offset_bottom = 1720.3302
+scale = Vector2(5, 4.358)
+texture_normal = ExtResource("14_vgdfm")
+texture_hover = ExtResource("15_nqtmw")
+
+[node name="Screenshot20261124184149" type="Sprite2D" parent="pause" unique_id=1237031882]
+modulate = Color(0.2509804, 0.2509804, 0.2509804, 0.5764706)
+z_index = 99
+position = Vector2(-3495.7087, 2108.3296)
+scale = Vector2(81.08793, 48.562965)
+texture = ExtResource("8_xcrjw")
+
+[node name="cross" type="TextureButton" parent="pause" unique_id=1251015314]
+z_index = 101
+layout_mode = 0
+offset_left = -1929.0981
+offset_top = 1120.8313
+offset_right = -1042.0981
+offset_bottom = 2007.8313
+scale = Vector2(0.71231973, 0.71547484)
+texture_normal = ExtResource("16_tjyu7")
+texture_hover = ExtResource("17_8nsmv")
+
+[connection signal="pressed" from="pause/Pause Button" to="." method="_on_pause_button_pressed"]
+[connection signal="pressed" from="pause/exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="pause/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="pause/cross" to="." method="_on_cross_pressed"]

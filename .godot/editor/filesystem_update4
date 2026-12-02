@@ -1,2 +1,3 @@
 res://scene/ui.tscn
-res://scene/pause_menu.tscn
+res://scene/level_2.tscn
+res://script/ui.gd
