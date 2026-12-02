@@ -1,4 +1,6 @@
+Node2D
 TextureButton
+AudioStreamPlayer
 TextureRect
 Button
 AnimationPlayer
@@ -7,8 +9,6 @@ PanelContainer
 CanvasLayer
 Control
 ColorRect
-Node2D
-AudioStreamPlayer
 Marker2D
 CollisionShape2D
 AnimatedSprite2D

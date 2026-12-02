@@ -78,18 +78,15 @@ func flip_reward(text: String):
 	
 
 
-func _on_pause_button_pressed():
+
+func _on_pause_pressed() -> void:
+	$click.play()
 	$pause/menu.show()
 	$pause/exit.show()
 	$pause/Restart.show()
 	$pause/Screenshot20261124184149.show()
 	$pause/cross.show()
 	get_tree().paused = true
-	#
-		#$pause/menu
-	#$pause/exit
-	#$pause/Restart
-	#$pause/Screenshot20261124184149
 	
 func pause_menu_hide():
 	$pause/menu.hide()
@@ -102,12 +99,26 @@ func pause_menu_hide():
 func _on_cross_pressed() -> void:
 	pause_menu_hide()
 	get_tree().paused = false
+	$click.play()
 	
 
 
 func _on_restart_pressed() -> void:
+	$click.play()
 	get_tree().reload_current_scene()
-
+	
 
 func _on_exit_pressed() -> void:
-	pass # Replace with function body.
+	$click.play()
+
+
+func _on_restart_mouse_entered() -> void:
+	$hover.play()
+
+
+func _on_cross_mouse_entered() -> void:
+	$hover.play()
+
+
+func _on_exit_mouse_entered() -> void:
+	$hover.play()
