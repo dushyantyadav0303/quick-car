@@ -1,10 +1,10 @@
+AudioStreamPlayer
+AnimationPlayer
 TextureButton
 TextureRect
 Node
 Node2D
-AudioStreamPlayer
 Button
-AnimationPlayer
 VBoxContainer
 PanelContainer
 CanvasLayer

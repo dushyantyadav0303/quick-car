@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://ds4vx3doav8mc"]
 
+[ext_resource type="Script" uid="uid://7tak516717j4" path="res://script/main.gd" id="1_hybxs"]
 [ext_resource type="Texture2D" uid="uid://cvj2nd4575wj2" path="res://Assest/racing_ui_assets/background.png" id="1_itxqv"]
 [ext_resource type="Texture2D" uid="uid://be7hgu7ud7s57" path="res://Assest/racing_ui_assets/levels_normal.png" id="2_k65ib"]
 [ext_resource type="Texture2D" uid="uid://b6wmi12bsftas" path="res://Assest/racing_ui_assets/levels_hover.png" id="3_wscrc"]
@@ -11,8 +12,90 @@
 [ext_resource type="Texture2D" uid="uid://c8efrs4kedqsc" path="res://Assest/racing_ui_assets/upgrades_normal.png" id="6_v2gmf"]
 [ext_resource type="Texture2D" uid="uid://4y4s7cohdbf3" path="res://Assest/racing_ui_assets/upgrades_hover.png" id="7_jcbur"]
 [ext_resource type="Texture2D" uid="uid://b2rf2u4yhipgq" path="res://Assest/racing_ui_assets/play_hover.png" id="7_tqoya"]
+[ext_resource type="AudioStream" uid="uid://b03uaxcj802pb" path="res://sound/ui_click.wav" id="12_mswub"]
+[ext_resource type="AudioStream" uid="uid://bhfgf80b7wrki" path="res://sound/ui_hover.wav" id="13_hybxs"]
+
+[sub_resource type="Animation" id="Animation_k65ib"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("garage:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("upgrade:position:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("level:position:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1197.9999, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_wscrc"]
+resource_name = "slider"
+length = 0.7
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("garage:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 0),
+"points": PackedFloat32Array(58.00006, 0, 0, 0, 0, 430, 0, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.2)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("upgrade:position:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 0),
+"points": PackedFloat32Array(57.999996, 0, 0, 0, 0, 800, 0, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.36666664)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("level:position:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(59.00006, 0, 0, 0, 0, 1180, 0, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mswub"]
+_data = {
+&"RESET": SubResource("Animation_k65ib"),
+&"slider": SubResource("Animation_wscrc")
+}
 
 [node name="Main" type="Node" unique_id=160487817]
+script = ExtResource("1_hybxs")
 
 [node name="bg" type="TextureRect" parent="." unique_id=874506812]
 z_index = -70
@@ -22,9 +105,9 @@ texture = ExtResource("1_itxqv")
 
 [node name="level" type="TextureButton" parent="." unique_id=2025945765]
 z_index = -4
-offset_left = 340.0
+offset_left = 1197.9999
 offset_top = 835.00006
-offset_right = 783.0
+offset_right = 1641.0033
 offset_bottom = 1066.0
 scale = Vector2(0.6853749, 0.7245082)
 texture_normal = ExtResource("2_k65ib")
@@ -32,9 +115,8 @@ texture_hover = ExtResource("3_wscrc")
 
 [node name="garage" type="TextureButton" parent="." unique_id=342628477]
 z_index = -2
-offset_left = 174.00003
 offset_top = 843.0
-offset_right = 614.00006
+offset_right = 440.0041
 offset_bottom = 1063.0
 scale = Vector2(0.6853749, 0.7245082)
 texture_normal = ExtResource("4_mswub")
@@ -52,9 +134,8 @@ texture_hover = ExtResource("5_of57s")
 
 [node name="upgrade" type="TextureButton" parent="." unique_id=2062938971]
 z_index = -3
-offset_left = 258.00006
-offset_top = 843.0
-offset_right = 691.9999
+offset_top = 843.00006
+offset_right = 433.9995
 offset_bottom = 1067.0
 scale = Vector2(0.6853749, 0.7245082)
 texture_normal = ExtResource("6_v2gmf")
@@ -68,3 +149,22 @@ offset_bottom = 1083.0
 scale = Vector2(0.6853749, 0.7245082)
 texture_normal = ExtResource("6_b5f6u")
 texture_hover = ExtResource("7_tqoya")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2049103666]
+libraries/ = SubResource("AnimationLibrary_mswub")
+autoplay = &"slider"
+speed_scale = 0.846
+
+[node name="click" type="AudioStreamPlayer" parent="." unique_id=2089036806]
+process_mode = 3
+stream = ExtResource("12_mswub")
+
+[node name="hover" type="AudioStreamPlayer" parent="." unique_id=292235315]
+stream = ExtResource("13_hybxs")
+volume_db = -8.657
+
+[connection signal="mouse_entered" from="level" to="." method="_on_level_mouse_entered"]
+[connection signal="mouse_entered" from="garage" to="." method="_on_garage_mouse_entered"]
+[connection signal="mouse_entered" from="character" to="." method="_on_character_mouse_entered"]
+[connection signal="mouse_entered" from="upgrade" to="." method="_on_upgrade_mouse_entered"]
+[connection signal="mouse_entered" from="play" to="." method="_on_play_mouse_entered"]
