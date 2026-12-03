@@ -1,2 +1,8 @@
 res://scene/main.tscn
 res://script/main.gd
+res://scene/game.tscn
+res://scene/level_2.tscn
+res://scene/ui.tscn
+res://levels/level_1.tscn
+res://script/ui.gd
+res://scene/character.gd

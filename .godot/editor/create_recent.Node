@@ -1,14 +1,14 @@
+Label
+Button
+Node2D
 AudioStreamPlayer
 AnimationPlayer
 TextureButton
 TextureRect
 Node
-Node2D
-Button
 VBoxContainer
 PanelContainer
 CanvasLayer
 Control
 ColorRect
 Marker2D
-CollisionShape2D

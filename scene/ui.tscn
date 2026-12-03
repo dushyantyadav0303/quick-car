@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://b8n01mc2qpf32" path="res://Assest/coin4_16x16.png" id="1_onfsl"]
 [ext_resource type="Script" uid="uid://e8gn05em2qjv" path="res://script/ui.gd" id="1_s2f8l"]
+[ext_resource type="Texture2D" uid="uid://c8koj75gxh21n" path="res://Assest/dead/you dead.png" id="2_xylaq"]
 [ext_resource type="Texture2D" uid="uid://b86u2yioc8c45" path="res://Assest/Glowing Low Fuel Dashboard Icon.png" id="4_0oc5v"]
 [ext_resource type="Texture2D" uid="uid://b4smep6d2b5mm" path="res://Assest/fuel/Speedometer .png" id="4_ytdjg"]
 [ext_resource type="Texture2D" uid="uid://3ggb5o706yxf" path="res://Assest/fuel/Red Gauge Needle Sprite.png" id="5_ajaei"]
@@ -20,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://bl8jfdcvuthsb" path="res://Assest/pause_menu_assets/pause0.png" id="18_xylaq"]
 [ext_resource type="AudioStream" uid="uid://bhfgf80b7wrki" path="res://sound/ui_hover.wav" id="19_d57en"]
 [ext_resource type="Texture2D" uid="uid://cwyjodbj0m0rn" path="res://Assest/pause_menu_assets/pause1.png" id="19_voitc"]
+[ext_resource type="FontFile" uid="uid://bqi1nwkxdfl8q" path="res://font/Minecraft.ttf" id="20_voitc"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ijgdr"]
 atlas = ExtResource("1_onfsl")
@@ -177,6 +179,7 @@ vertical_alignment = 1
 
 [node name="pause" type="Node2D" parent="." unique_id=290864887]
 process_mode = 3
+visible = false
 position = Vector2(1776.0001, 18)
 scale = Vector2(0.24000853, 0.24000046)
 
@@ -234,6 +237,49 @@ scale = Vector2(0.728217, 0.7114708)
 texture_normal = ExtResource("18_xylaq")
 texture_hover = ExtResource("19_voitc")
 
+[node name="dead" type="Node2D" parent="." unique_id=698043689]
+
+[node name="died" type="Sprite2D" parent="dead" unique_id=2523196]
+z_index = 99
+position = Vector2(959.99994, 542)
+scale = Vector2(2.2482436, 2.2583334)
+texture = ExtResource("2_xylaq")
+
+[node name="restart" type="Button" parent="dead" unique_id=1366768456]
+offset_left = 513.0
+offset_top = 599.0
+offset_right = 1407.0
+offset_bottom = 680.0
+
+[node name="exit" type="Button" parent="dead" unique_id=685868937]
+offset_left = 513.0
+offset_top = 712.0
+offset_right = 1407.0
+offset_bottom = 793.0
+
+[node name="cause" type="Label" parent="dead" unique_id=1329910127]
+z_index = 100
+offset_left = 734.0
+offset_top = 371.0
+offset_right = 1208.0
+offset_bottom = 452.0
+theme_override_fonts/font = ExtResource("20_voitc")
+theme_override_font_sizes/font_size = 73
+text = "neck broken "
+horizontal_alignment = 1
+
+[node name="coins" type="Label" parent="dead" unique_id=1415941167]
+z_index = 100
+offset_left = 734.0
+offset_top = 470.0
+offset_right = 1185.0
+offset_bottom = 544.0
+theme_override_fonts/font = ExtResource("20_voitc")
+theme_override_font_sizes/font_size = 50
+text = "COINS : "
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="click" type="AudioStreamPlayer" parent="." unique_id=912107788]
 process_mode = 3
 stream = ExtResource("18_xsfh4")
@@ -250,3 +296,5 @@ volume_db = -8.657
 [connection signal="pressed" from="pause/cross" to="." method="_on_cross_pressed"]
 [connection signal="mouse_entered" from="pause/pause" to="." method="_on_pause_mouse_entered"]
 [connection signal="pressed" from="pause/pause" to="." method="_on_pause_pressed"]
+[connection signal="pressed" from="dead/restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="dead/exit" to="." method="_on_exit_pressed"]

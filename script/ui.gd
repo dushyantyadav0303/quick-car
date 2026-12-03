@@ -9,6 +9,7 @@ func _ready() -> void:
 	#$fuelgauge.stop() 
 	_update_fuel_gauge()
 	pause_menu_hide()
+	$dead.hide()
 	get_tree().paused = false
 
 
@@ -37,9 +38,11 @@ func _update_fuel_gauge() -> void:
 
 func out_of_fuel() -> void:
 	get_tree().call_group("game", "stop")
+	get_tree().call_group("ui", "dead", "OUT OF FUEL")
 	#print("out of fuel")
 func recover_fuel() -> void:
 	get_tree().call_group("game", "play")
+	$dead.hide()
 	
 	
 func add_coin():
@@ -122,3 +125,11 @@ func _on_cross_mouse_entered() -> void:
 
 func _on_exit_mouse_entered() -> void:
 	$hover.play()
+	
+func dead(cause: String):
+	$dead.show()
+	$dead/cause.text = cause
+	$dead/coins.text = "COINS : " + str(coins_collected)
+	if cause == "Neck Broken":
+		await get_tree().create_timer(1.0).timeout
+		get_tree().paused = true

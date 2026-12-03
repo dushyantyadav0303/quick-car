@@ -19,6 +19,7 @@ func _physics_process(delta):
 		if ground_time >= 0.5:
 			print("dead")
 			get_tree().call_group("game", "stop")
+			get_tree().call_group("ui", "dead", "Neck Broken")
 			$"../limiter".free()
 			$"../limiter2".free()
 			$"spring effect".softness = 10
