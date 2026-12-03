@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://ds4vx3doav8mc"]
+
+[ext_resource type="Texture2D" uid="uid://cvj2nd4575wj2" path="res://Assest/racing_ui_assets/background.png" id="1_itxqv"]
+[ext_resource type="Texture2D" uid="uid://be7hgu7ud7s57" path="res://Assest/racing_ui_assets/levels_normal.png" id="2_k65ib"]
+[ext_resource type="Texture2D" uid="uid://b6wmi12bsftas" path="res://Assest/racing_ui_assets/levels_hover.png" id="3_wscrc"]
+[ext_resource type="Texture2D" uid="uid://l0sl2rn3ti62" path="res://Assest/racing_ui_assets/garage_normal.png" id="4_mswub"]
+[ext_resource type="Texture2D" uid="uid://dcjewwvttkuy4" path="res://Assest/racing_ui_assets/character_normal.png" id="4_p1hux"]
+[ext_resource type="Texture2D" uid="uid://dbntprcw8ubuh" path="res://Assest/racing_ui_assets/garage_hover.png" id="5_hybxs"]
+[ext_resource type="Texture2D" uid="uid://kh6uh8xbpyc7" path="res://Assest/racing_ui_assets/character_hover.png" id="5_of57s"]
+[ext_resource type="Texture2D" uid="uid://bibckux2qkuxq" path="res://Assest/racing_ui_assets/play_normal.png" id="6_b5f6u"]
+[ext_resource type="Texture2D" uid="uid://c8efrs4kedqsc" path="res://Assest/racing_ui_assets/upgrades_normal.png" id="6_v2gmf"]
+[ext_resource type="Texture2D" uid="uid://4y4s7cohdbf3" path="res://Assest/racing_ui_assets/upgrades_hover.png" id="7_jcbur"]
+[ext_resource type="Texture2D" uid="uid://b2rf2u4yhipgq" path="res://Assest/racing_ui_assets/play_hover.png" id="7_tqoya"]
+
+[node name="Main" type="Node" unique_id=160487817]
+
+[node name="bg" type="TextureRect" parent="." unique_id=874506812]
+z_index = -70
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("1_itxqv")
+
+[node name="level" type="TextureButton" parent="." unique_id=2025945765]
+z_index = -4
+offset_left = 340.0
+offset_top = 835.00006
+offset_right = 783.0
+offset_bottom = 1066.0
+scale = Vector2(0.6853749, 0.7245082)
+texture_normal = ExtResource("2_k65ib")
+texture_hover = ExtResource("3_wscrc")
+
+[node name="garage" type="TextureButton" parent="." unique_id=342628477]
+z_index = -2
+offset_left = 174.00003
+offset_top = 843.0
+offset_right = 614.00006
+offset_bottom = 1063.0
+scale = Vector2(0.6853749, 0.7245082)
+texture_normal = ExtResource("4_mswub")
+texture_hover = ExtResource("5_hybxs")
+
+[node name="character" type="TextureButton" parent="." unique_id=1113388463]
+z_index = -1
+offset_left = 59.0
+offset_top = 835.0
+offset_right = 506.00015
+offset_bottom = 1073.0
+scale = Vector2(0.6853749, 0.7245082)
+texture_normal = ExtResource("4_p1hux")
+texture_hover = ExtResource("5_of57s")
+
+[node name="upgrade" type="TextureButton" parent="." unique_id=2062938971]
+z_index = -3
+offset_left = 258.00006
+offset_top = 843.0
+offset_right = 691.9999
+offset_bottom = 1067.0
+scale = Vector2(0.6853749, 0.7245082)
+texture_normal = ExtResource("6_v2gmf")
+texture_hover = ExtResource("7_jcbur")
+
+[node name="play" type="TextureButton" parent="." unique_id=450199362]
+offset_left = 1548.0
+offset_top = 835.0
+offset_right = 2000.0
+offset_bottom = 1083.0
+scale = Vector2(0.6853749, 0.7245082)
+texture_normal = ExtResource("6_b5f6u")
+texture_hover = ExtResource("7_tqoya")

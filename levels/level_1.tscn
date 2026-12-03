@@ -21,7 +21,6 @@
 [ext_resource type="Texture2D" uid="uid://bpblov3oh044l" path="res://Assest/flag/Finish Line Banner (1).png" id="17_7nvrk"]
 [ext_resource type="Texture2D" uid="uid://bsskwr0ed1lu5" path="res://Assest/flag/Finish Line Banner .png" id="18_jkxa6"]
 [ext_resource type="Texture2D" uid="uid://bl7vojib0rso7" path="res://Assest/flag/Finish Line Banner half.png" id="19_w75he"]
-[ext_resource type="PackedScene" uid="uid://68bikxt7asac" path="res://scene/pause_menu.tscn" id="22_udfhf"]
 
 [sub_resource type="Resource" id="Resource_toluw"]
 script = ExtResource("3_08mmt")
@@ -569,7 +568,3 @@ position = Vector2(39787, 707)
 [node name="fireworks4" parent="finish line" unique_id=803439443 instance=ExtResource("14_w75he")]
 z_index = -196
 position = Vector2(39646, 824)
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=944774883]
-
-[node name="pause menu" parent="CanvasLayer" unique_id=2016381767 instance=ExtResource("22_udfhf")]

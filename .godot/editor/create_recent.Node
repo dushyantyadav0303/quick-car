@@ -1,7 +1,8 @@
-Node2D
 TextureButton
-AudioStreamPlayer
 TextureRect
+Node
+Node2D
+AudioStreamPlayer
 Button
 AnimationPlayer
 VBoxContainer
@@ -11,4 +12,3 @@ Control
 ColorRect
 Marker2D
 CollisionShape2D
-AnimatedSprite2D
