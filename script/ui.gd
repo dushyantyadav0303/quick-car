@@ -3,6 +3,7 @@ extends CanvasLayer
 var coins_collected = 0
 var fuel = 100
 var is_out_of_fuel := false
+var fuel_drain = 5
 
 func _ready() -> void:
 	add_to_group("ui")
@@ -16,7 +17,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if fuel > 0:
-		fuel = max(fuel - 5 * delta, 0.0)
+		fuel = max(fuel - fuel_drain * delta, 0.0)
 		_update_fuel_gauge()
 	if fuel <= 0 and not is_out_of_fuel:
 		is_out_of_fuel = true
@@ -113,7 +114,9 @@ func _on_restart_pressed() -> void:
 
 func _on_exit_pressed() -> void:
 	$click.play()
-
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://scene/main.tscn")
+	
 
 func _on_restart_mouse_entered() -> void:
 	$hover.play()
@@ -130,6 +133,14 @@ func dead(cause: String):
 	$dead.show()
 	$dead/cause.text = cause
 	$dead/coins.text = "COINS : " + str(coins_collected)
+	#get_tree().call_group("main", "save_coin", coins_collected)
+	Global.save_coin(coins_collected)
+	print("done")
 	if cause == "Neck Broken":
 		await get_tree().create_timer(1.0).timeout
 		get_tree().paused = true
+
+
+func won():
+	fuel_drain = 0
+	

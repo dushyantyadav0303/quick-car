@@ -152,7 +152,7 @@ scale = Vector2(0.6853749, 0.7245082)
 texture_normal = ExtResource("6_b5f6u")
 texture_hover = ExtResource("7_tqoya")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2049103666]
+[node name="button_slide" type="AnimationPlayer" parent="." unique_id=2049103666]
 libraries/ = SubResource("AnimationLibrary_mswub")
 autoplay = &"slider"
 speed_scale = 0.846

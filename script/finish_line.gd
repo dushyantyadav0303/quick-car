@@ -4,3 +4,4 @@ func _on_body_entered(body):
 	if body.is_in_group("player"):
 		print("you won!!!")
 		get_tree().call_group("game", "won")
+		get_tree().call_group("ui", "won")

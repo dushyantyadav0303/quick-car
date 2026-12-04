@@ -179,7 +179,6 @@ vertical_alignment = 1
 
 [node name="pause" type="Node2D" parent="." unique_id=290864887]
 process_mode = 3
-visible = false
 position = Vector2(1776.0001, 18)
 scale = Vector2(0.24000853, 0.24000046)
 
@@ -238,6 +237,7 @@ texture_normal = ExtResource("18_xylaq")
 texture_hover = ExtResource("19_voitc")
 
 [node name="dead" type="Node2D" parent="." unique_id=698043689]
+process_mode = 3
 
 [node name="died" type="Sprite2D" parent="dead" unique_id=2523196]
 z_index = 99
