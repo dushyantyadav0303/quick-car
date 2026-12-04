@@ -5,3 +5,4 @@ res://script/ui.gd
 res://script/Global.gd
 res://scene/game.tscn
 res://script/finish_line.gd
+res://scene/level_2.tscn

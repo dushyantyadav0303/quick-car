@@ -886,7 +886,7 @@ scale = Vector2(6.964717, 5.962651)
 [node name="UI" parent="." unique_id=302428714 instance=ExtResource("18_5xwtq")]
 
 [node name="player" parent="." unique_id=1544543778 instance=ExtResource("7_ds6wj")]
-position = Vector2(-37726, 3605)
+position = Vector2(-38064, 4041)
 
 [node name="Camera2D" type="Camera2D" parent="player" unique_id=1652024831]
 position = Vector2(110, 36)

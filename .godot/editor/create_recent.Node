@@ -1,11 +1,11 @@
+AnimationPlayer
 Label
 Button
 Node2D
+Node
 AudioStreamPlayer
-AnimationPlayer
 TextureButton
 TextureRect
-Node
 VBoxContainer
 PanelContainer
 CanvasLayer

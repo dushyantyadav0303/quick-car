@@ -22,6 +22,8 @@
 [ext_resource type="AudioStream" uid="uid://bhfgf80b7wrki" path="res://sound/ui_hover.wav" id="19_d57en"]
 [ext_resource type="Texture2D" uid="uid://cwyjodbj0m0rn" path="res://Assest/pause_menu_assets/pause1.png" id="19_voitc"]
 [ext_resource type="FontFile" uid="uid://bqi1nwkxdfl8q" path="res://font/Minecraft.ttf" id="20_voitc"]
+[ext_resource type="Texture2D" uid="uid://cmgbdvss1rsem" path="res://Assest/dead/Victory Screen 1.png" id="23_8co7x"]
+[ext_resource type="Texture2D" uid="uid://b237tiruyftad" path="res://Assest/dead/Victory Screen.png" id="24_23dpc"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ijgdr"]
 atlas = ExtResource("1_onfsl")
@@ -72,6 +74,107 @@ _data = {
 &"RESET": SubResource("Animation_vqisl"),
 &"click": SubResource("Animation_n2xhd"),
 &"low fuel ": SubResource("Animation_xcrjw")
+}
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8co7x"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_iu5rk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lqgk7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8deva"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ui8yk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4dbta"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_23dpc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_txr8f"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yl6m8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7l10j"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fkjp1"]
+
+[sub_resource type="Animation" id="Animation_23dpc"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("coins:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("flip:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("time:modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_8co7x"]
+resource_name = "reward play"
+length = 1.2333333
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("coins:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.15, 0.16666669, 0, 0, 1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0.01, 0.4)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("flip:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.13888888, 0.16666669, 0, 0, 1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0.4, 0.8)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("time:modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.14444445, 0.16666667, 0, 0, 1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0.8, 1.2)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_23dpc"]
+_data = {
+&"RESET": SubResource("Animation_23dpc"),
+&"reward play": SubResource("Animation_8co7x")
 }
 
 [node name="UI" type="CanvasLayer" unique_id=302428714]
@@ -133,7 +236,6 @@ scale = Vector2(3.4678254, 3.34465)
 texture = ExtResource("8_vqisl")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=662072383]
-reset_on_save = false
 libraries/ = SubResource("AnimationLibrary_xcrjw")
 
 [node name="GlowingLowFuelDashboardIcon" type="Sprite2D" parent="." unique_id=2048996365]
@@ -238,6 +340,7 @@ texture_hover = ExtResource("19_voitc")
 
 [node name="dead" type="Node2D" parent="." unique_id=698043689]
 process_mode = 3
+visible = false
 
 [node name="died" type="Sprite2D" parent="dead" unique_id=2523196]
 z_index = 99
@@ -250,6 +353,7 @@ offset_left = 513.0
 offset_top = 599.0
 offset_right = 1407.0
 offset_bottom = 680.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_8co7x")
 
 [node name="exit" type="Button" parent="dead" unique_id=685868937]
 offset_left = 513.0
@@ -288,6 +392,94 @@ stream = ExtResource("18_xsfh4")
 stream = ExtResource("19_d57en")
 volume_db = -8.657
 
+[node name="won" type="Node2D" parent="." unique_id=746131784]
+process_mode = 3
+
+[node name="Screenshot20261124184149" type="Sprite2D" parent="won" unique_id=1284140825]
+visible = false
+modulate = Color(0.2509804, 0.2509804, 0.2509804, 0.5764706)
+z_index = 99
+position = Vector2(932.99927, 544)
+scale = Vector2(19.528315, 11.283018)
+texture = ExtResource("8_xcrjw")
+
+[node name="VictoryScreen1" type="Sprite2D" parent="won" unique_id=251517683]
+visible = false
+z_index = 100
+position = Vector2(959.99994, 284.5)
+scale = Vector2(1.1483254, 1.149495)
+texture = ExtResource("23_8co7x")
+
+[node name="VictoryScreen" type="Sprite2D" parent="won" unique_id=130350324]
+visible = false
+z_index = 100
+position = Vector2(960.00006, 816.49994)
+scale = Vector2(1.1483253, 1.3941797)
+texture = ExtResource("24_23dpc")
+
+[node name="exit" type="Button" parent="won" unique_id=429356837]
+offset_left = 536.0
+offset_top = 902.0
+offset_right = 544.0
+offset_bottom = 910.0
+scale = Vector2(106.595604, 14.513145)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_iu5rk")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_lqgk7")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_8deva")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_ui8yk")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_4dbta")
+
+[node name="restart" type="Button" parent="won" unique_id=990667703]
+offset_left = 536.0
+offset_top = 725.0
+offset_right = 1432.0
+offset_bottom = 858.0
+scale = Vector2(0.95330226, 1.0147407)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_23dpc")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_txr8f")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_yl6m8")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_7l10j")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_fkjp1")
+
+[node name="coins" type="Label" parent="won" unique_id=1695804068]
+modulate = Color(1, 1, 1, 0)
+z_index = 101
+offset_left = 851.0
+offset_top = 371.0
+offset_right = 1350.0
+offset_bottom = 459.0
+theme_override_fonts/font = ExtResource("20_voitc")
+theme_override_font_sizes/font_size = 76
+text = "00"
+horizontal_alignment = 1
+
+[node name="flip" type="Label" parent="won" unique_id=1589184834]
+modulate = Color(1, 1, 1, 0)
+z_index = 101
+offset_left = 1011.0
+offset_top = 489.0
+offset_right = 1510.0
+offset_bottom = 577.0
+theme_override_fonts/font = ExtResource("20_voitc")
+theme_override_font_sizes/font_size = 76
+text = "00 "
+horizontal_alignment = 1
+
+[node name="time" type="Label" parent="won" unique_id=266525320]
+modulate = Color(1, 1, 1, 0)
+z_index = 103
+offset_left = 1038.0
+offset_top = 599.0
+offset_right = 1537.0
+offset_bottom = 687.0
+theme_override_fonts/font = ExtResource("20_voitc")
+theme_override_font_sizes/font_size = 76
+text = "00"
+horizontal_alignment = 1
+
+[node name="reward player" type="AnimationPlayer" parent="won" unique_id=199369435]
+libraries/ = SubResource("AnimationLibrary_23dpc")
+
 [connection signal="mouse_entered" from="pause/exit" to="." method="_on_exit_mouse_entered"]
 [connection signal="pressed" from="pause/exit" to="." method="_on_exit_pressed"]
 [connection signal="mouse_entered" from="pause/Restart" to="." method="_on_restart_mouse_entered"]
@@ -298,3 +490,5 @@ volume_db = -8.657
 [connection signal="pressed" from="pause/pause" to="." method="_on_pause_pressed"]
 [connection signal="pressed" from="dead/restart" to="." method="_on_restart_pressed"]
 [connection signal="pressed" from="dead/exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="won/exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="won/restart" to="." method="_on_restart_pressed"]

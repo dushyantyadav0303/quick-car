@@ -4,6 +4,8 @@ var coins_collected = 0
 var fuel = 100
 var is_out_of_fuel := false
 var fuel_drain = 5
+var total_flip = 0
+var time: float = 0.0
 
 func _ready() -> void:
 	add_to_group("ui")
@@ -12,10 +14,12 @@ func _ready() -> void:
 	pause_menu_hide()
 	$dead.hide()
 	get_tree().paused = false
+	$won.hide()
 
 
 
 func _process(delta: float) -> void:
+	time += delta
 	if fuel > 0:
 		fuel = max(fuel - fuel_drain * delta, 0.0)
 		_update_fuel_gauge()
@@ -49,6 +53,7 @@ func recover_fuel() -> void:
 func add_coin():
 	coins_collected += 50
 	%Label.text = str(coins_collected)
+	$won/coins.text = str(coins_collected)
 	
 func add_fuel():
 	fuel = min(fuel + 50, 100.0)
@@ -73,6 +78,8 @@ func hide_airtime():
 
 func flip_reward(text: String):
 	coins_collected += 500
+	total_flip += 1
+	$won/flip.text = str(total_flip)
 	%Label.text = str(coins_collected)
 	$flip.text = text
 	$flip.show()
@@ -133,14 +140,18 @@ func dead(cause: String):
 	$dead.show()
 	$dead/cause.text = cause
 	$dead/coins.text = "COINS : " + str(coins_collected)
-	#get_tree().call_group("main", "save_coin", coins_collected)
-	Global.save_coin(coins_collected)
 	print("done")
 	if cause == "Neck Broken":
 		await get_tree().create_timer(1.0).timeout
 		get_tree().paused = true
 
-
 func won():
+	$won.show()
 	fuel_drain = 0
-	
+	await get_tree().create_timer(2.0).timeout
+	$"won/reward player".play("reward play")
+	Global.save_coin(coins_collected)
+	$won/time.text = "%02d:%02d" % [int(time / 60), int(time) % 60]
+	$won/VictoryScreen1.show()
+	$won/VictoryScreen.show()
+	$won/Screenshot20261124184149.show()
