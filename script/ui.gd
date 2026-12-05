@@ -6,7 +6,7 @@ var is_out_of_fuel := false
 var fuel_drain = 5
 var total_flip = 0
 var time: float = 0.0
-
+var speed: float = 0.0
 func _ready() -> void:
 	add_to_group("ui")
 	#$fuelgauge.stop() 
@@ -64,9 +64,17 @@ func add_fuel():
 	
 # ahhh maths!!!
 func set_speed(ratio: float) -> void:
-	var target = lerp(-28, 105, ratio)
-	$RedGaugeNeedleSprite.rotation_degrees = lerp($RedGaugeNeedleSprite.rotation_degrees, target, 0.05)
+	speed = lerp(speed, ratio, 0.05)
+	var needle_target = lerp(-28.0, 105.0, speed)
+	$RedGaugeNeedleSprite.rotation_degrees = lerp(
+		$RedGaugeNeedleSprite.rotation_degrees,
+		needle_target,
+		0.05)
 
+
+
+
+	
 func show_airtime(air_time: float):
 	$"air-time".show()
 	$"air-time".text = "AIR TIME\n +" + str(air_time)
@@ -137,6 +145,11 @@ func _on_exit_mouse_entered() -> void:
 	$hover.play()
 	
 func dead(cause: String):
+	print(speed)
+	while speed >= 0.3:
+		await get_tree().process_frame
+	
+	print(speed)
 	$dead.show()
 	$dead/cause.text = cause
 	$dead/coins.text = "COINS : " + str(coins_collected)

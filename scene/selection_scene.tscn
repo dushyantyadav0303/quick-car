@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://bfbqqmkj1xbhj"]
+
+[ext_resource type="Texture2D" uid="uid://cvj2nd4575wj2" path="res://Assest/racing_ui_assets/background.png" id="1_of7mf"]
+[ext_resource type="Texture2D" uid="uid://cngqkuuu4kyxr" path="res://Assest/characters/Character Selection.png" id="2_2ewby"]
+[ext_resource type="Texture2D" uid="uid://6vau17qbtfbe" path="res://Assest/characters/Screenshot 2026-10-02 210104.png" id="3_2ewby"]
+[ext_resource type="Texture2D" uid="uid://bf8lvjdk388cb" path="res://Assest/characters/Screenshot 2026-09-27 124323.png" id="4_mys6d"]
+[ext_resource type="Texture2D" uid="uid://dbtn5o5ej4hwc" path="res://Assest/characters/Screenshot 2026-09-27 124616.png" id="5_n085v"]
+[ext_resource type="Texture2D" uid="uid://ba4jp63c33hdy" path="res://Assest/characters/how-to-draw-a-dragon_5e4cbcbfe8feb3.10670991_81284_5_4.jpg" id="6_7c7xn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jopgc"]
+atlas = ExtResource("3_2ewby")
+region = Rect2(49.500015, 0, 180, 153)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ewby"]
+atlas = ExtResource("4_mys6d")
+region = Rect2(60.300003, 67.2, 192, 212.8)
+
+[node name="selection scene" type="Control" unique_id=1161222844]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="main bg" type="TextureRect" parent="." unique_id=1859713567]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("1_of7mf")
+
+[node name="tag" type="TextureRect" parent="." unique_id=927259322]
+layout_mode = 0
+offset_left = 501.0
+offset_top = 8.0
+offset_right = 1462.0
+offset_bottom = 111.0
+texture = ExtResource("2_2ewby")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1570445061]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Archer" type="TextureButton" parent="." unique_id=460322231]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 8.0
+offset_right = 220.0
+offset_bottom = 161.0
+scale = Vector2(0.43352082, 0.5439253)
+texture_normal = SubResource("AtlasTexture_jopgc")
+
+[node name="Santi" type="TextureButton" parent="." unique_id=438247323]
+layout_mode = 0
+offset_left = 159.00002
+offset_top = 8.0
+offset_right = 351.0
+offset_bottom = 220.0
+scale = Vector2(0.84000015, 0.7199994)
+texture_normal = SubResource("AtlasTexture_2ewby")
+
+[node name="Saib" type="TextureButton" parent="." unique_id=678035957]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("5_n085v")
+
+[node name="?" type="TextureButton" parent="." unique_id=2064716247]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("6_7c7xn")

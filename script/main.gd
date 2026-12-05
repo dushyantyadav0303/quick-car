@@ -8,7 +8,12 @@ func _ready() -> void:
 	$button_slide.play("slider")
 
 
-
+func _on_character_pressed() -> void:
+	$click.play()
+	$Character/tag/car.hide()
+	$Character/tag/upgrade.hide()
+	$Character/tag/level.hide()
+	$Character/tag/Character.show()
 
 
 
@@ -28,19 +33,13 @@ func _ready() -> void:
 
 func _on_level_mouse_entered() -> void:
 	$hover.play()
-
-
 func _on_garage_mouse_entered() -> void:
 	$hover.play()
-
-
 func _on_character_mouse_entered() -> void:
 	$hover.play()
-
-
 func _on_upgrade_mouse_entered() -> void:
 	$hover.play()
-
-
 func _on_play_mouse_entered() -> void:
+	$hover.play()
+func _on_select_mouse_entered() -> void:
 	$hover.play()

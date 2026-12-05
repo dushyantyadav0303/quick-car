@@ -12,10 +12,17 @@
 [ext_resource type="Texture2D" uid="uid://c8efrs4kedqsc" path="res://Assest/racing_ui_assets/upgrades_normal.png" id="6_v2gmf"]
 [ext_resource type="Texture2D" uid="uid://4y4s7cohdbf3" path="res://Assest/racing_ui_assets/upgrades_hover.png" id="7_jcbur"]
 [ext_resource type="Texture2D" uid="uid://b2rf2u4yhipgq" path="res://Assest/racing_ui_assets/play_hover.png" id="7_tqoya"]
+[ext_resource type="Texture2D" uid="uid://tdngfi38k8u7" path="res://Assest/characters/select_normal.png" id="11_gtqqq"]
+[ext_resource type="Texture2D" uid="uid://m8jlngylvluo" path="res://Assest/characters/select_hover.png" id="12_gn2wi"]
 [ext_resource type="AudioStream" uid="uid://b03uaxcj802pb" path="res://sound/ui_click.wav" id="12_mswub"]
 [ext_resource type="AudioStream" uid="uid://bhfgf80b7wrki" path="res://sound/ui_hover.wav" id="13_hybxs"]
 [ext_resource type="Texture2D" uid="uid://mor2dnvxmthr" path="res://Assest/racing_ui_assets/coin_bar.png" id="15_jcbur"]
 [ext_resource type="Texture2D" uid="uid://dj3t2uhm1gwrj" path="res://Assest/racing_ui_assets/blank.png" id="16_smf0o"]
+[ext_resource type="Texture2D" uid="uid://c58sa8uyfwc5n" path="res://Assest/characters/tsg0.png" id="17_gjnwh"]
+[ext_resource type="Texture2D" uid="uid://cuijvunc0iqw8" path="res://Assest/characters/tsg2.png" id="18_fdqew"]
+[ext_resource type="Texture2D" uid="uid://u6i0gyl53qnd" path="res://Assest/characters/tsg1.png" id="19_0d4pv"]
+[ext_resource type="Texture2D" uid="uid://ctg1uq8lcxbjv" path="res://Assest/characters/tsg3.png" id="20_gtqqq"]
+[ext_resource type="Texture2D" uid="uid://cv62ejk0aoc1c" path="res://Assest/characters/archer_ Portfolio.png" id="21_fdqew"]
 
 [sub_resource type="Animation" id="Animation_k65ib"]
 length = 0.001
@@ -143,6 +150,16 @@ scale = Vector2(0.6853749, 0.7245082)
 texture_normal = ExtResource("6_v2gmf")
 texture_hover = ExtResource("7_jcbur")
 
+[node name="select" type="TextureButton" parent="." unique_id=314754540]
+visible = false
+offset_left = 1548.0
+offset_top = 835.0
+offset_right = 2000.0
+offset_bottom = 1083.0
+scale = Vector2(0.8386132, 0.99032426)
+texture_normal = ExtResource("11_gtqqq")
+texture_hover = ExtResource("12_gn2wi")
+
 [node name="play" type="TextureButton" parent="." unique_id=450199362]
 offset_left = 1548.0
 offset_top = 835.0
@@ -166,26 +183,76 @@ stream = ExtResource("13_hybxs")
 volume_db = -8.657
 
 [node name="CoinBar" type="Sprite2D" parent="." unique_id=396133960]
-position = Vector2(208, 52)
+position = Vector2(218.6917, 108)
+scale = Vector2(0.9671889, 1)
 texture = ExtResource("15_jcbur")
 
 [node name="Blank" type="Sprite2D" parent="." unique_id=728745292]
-position = Vector2(233.99998, 40)
-scale = Vector2(24.666668, 6.2857146)
+position = Vector2(244.69167, 96)
+scale = Vector2(23.857327, 6.2857146)
 texture = ExtResource("16_smf0o")
 
 [node name="coin" type="Label" parent="." unique_id=434970473]
-offset_left = 101.0
-offset_top = 10.0
-offset_right = 358.0
-offset_bottom = 79.0
+offset_left = 111.691696
+offset_top = 66.0
+offset_right = 368.6917
+offset_bottom = 135.0
+scale = Vector2(0.9671889, 1)
 theme_override_font_sizes/font_size = 50
 text = "9999"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Character" type="Node2D" parent="." unique_id=200639134]
+
+[node name="tag" type="Node" parent="Character" unique_id=682877585]
+
+[node name="Character" type="TextureRect" parent="Character/tag" unique_id=146970531]
+offset_left = 221.0
+offset_top = 34.999996
+offset_right = 2393.0
+offset_bottom = 216.0
+scale = Vector2(0.73618233, 0.83191687)
+texture = ExtResource("17_gjnwh")
+
+[node name="car" type="TextureRect" parent="Character/tag" unique_id=1139462796]
+offset_left = 221.0
+offset_top = 34.999996
+offset_right = 2393.0
+offset_bottom = 216.0
+scale = Vector2(0.73618233, 0.83191687)
+texture = ExtResource("18_fdqew")
+
+[node name="upgrade" type="TextureRect" parent="Character/tag" unique_id=1366384929]
+offset_left = 221.0
+offset_top = 34.999996
+offset_right = 2393.0
+offset_bottom = 216.0
+scale = Vector2(0.73618233, 0.83191687)
+texture = ExtResource("19_0d4pv")
+
+[node name="level" type="TextureRect" parent="Character/tag" unique_id=1098519882]
+offset_left = 226.0
+offset_top = 34.999996
+offset_right = 2398.0
+offset_bottom = 216.0
+scale = Vector2(0.73618233, 0.83191687)
+texture = ExtResource("20_gtqqq")
+
+[node name="Portfolio" type="Node" parent="Character" unique_id=2063496774]
+
+[node name="Archer" type="TextureRect" parent="Character/Portfolio" unique_id=998450463]
+offset_left = 1295.0
+offset_top = 267.0
+offset_right = 2639.0
+offset_bottom = 1439.0
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("21_fdqew")
+
 [connection signal="mouse_entered" from="level" to="." method="_on_level_mouse_entered"]
 [connection signal="mouse_entered" from="garage" to="." method="_on_garage_mouse_entered"]
 [connection signal="mouse_entered" from="character" to="." method="_on_character_mouse_entered"]
+[connection signal="pressed" from="character" to="." method="_on_character_pressed"]
 [connection signal="mouse_entered" from="upgrade" to="." method="_on_upgrade_mouse_entered"]
+[connection signal="mouse_entered" from="select" to="." method="_on_select_mouse_entered"]
 [connection signal="mouse_entered" from="play" to="." method="_on_play_mouse_entered"]
